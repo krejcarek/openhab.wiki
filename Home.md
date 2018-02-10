@@ -196,6 +196,15 @@ Allow serial access
 
 
 ## 3. Code update and github
+
+/etc/openhab2/
+
+//do changes
+
+git stage *
+git commit -m ""
+git push origin master
+
 ## 4. Log-in, Logging
 
 ssh openhab@localhost -p 8101
