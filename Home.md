@@ -1,7 +1,226 @@
 Home automation based on openhab server.
 
 ToC:
-1. Purpose, HW
-2. Setting up Raspberry Pi environment
-3. Code update and github
-4. Log-in, Logging
+## 1. Purpose, HW
+## 2. Setting up Raspberry Pi environment
+
+### SAMBA: http://raspberrywebserver.com/serveradmin/share-your-raspberry-pis-files-and-folders-across-a-network.html
+
+sudo apt-get install samba samba-common-bin
+
+sudo nano /etc/samba/smb.conf
+
+sudo mkdir /mnt/WDHD
+
+sudo vim /etc/fstab  
+	UUID=896d15c7-168a-39c7-a2c5-d0eea4696a8e /mnt/WDHD hfsplus auto,users,rw,uid=1000,gid=100,umask=0002 0 0  
+
+//http://tuxtrix.com/2014/03/accessing-hfs-partition-from-linux-in.html
+
+sudo apt-get install hfsplus hfsutils hfsprogs
+
+sudo fsck.hfsplus /dev/sda2
+
+sudo umount /mnt/WDHD
+
+sudo mount -o force,rw /dev/sda2 /mnt/WDHD/
+
+sudo chown -R pi:pi /mnt/WDHD
+
+---------------------------------------------------
+
+### PLEX
+//http://www.htpcguides.com/install-plex-media-server-on-raspberry-pi-2/
+
+sudo apt-get update && sudo apt-get install apt-transport-https -y --force-yes
+
+wget -O - https://dev2day.de/pms/dev2day-pms.gpg.key | sudo apt-key add -
+:
+sudo apt-get update
+
+sudo apt-get install plexmediaserver -y
+
+----------------------------------------------------
+### Transmission
+
+http://www.techjawab.com/2014/08/how-to-install-transmission-on.html
+
+sudo apt-get install transmission-daemon
+
+sudo usermod -a -G pi debian-transmission
+
+sudo nano /etc/transmission-daemon/settings.json
+
+sudo service transmission-daemon reload 
+
+
+sudo raspi-config    
+	-> boot aftern NW
+
+sudo chmod -R g+w Download
+
+sudo chmod -R g+w Downloaded/
+
+sudo chmod -R g+w Torrents/
+
+------------------------------------------------
+### spin down hdd: 
+
+http://www.htpcguides.com/spin-down-and-manage-hard-drive-power-on-raspberry-pi/
+
+sudo apt-get install build-essential fakeroot debhelper -y
+
+wget http://sourceforge.net/projects/hd-idle/files/hd-idle-1.05.tgz
+
+tar -xvf hd-idle-1.05.tgz && cd hd-idle
+
+dpkg-buildpackage -rfakeroot
+
+sudo dpkg -i ../hd-idle_*.deb
+
+sudo apt-get install tightvncserver
+
+### VNCBOOT
+
+sudo su
+
+cd /etc/init.d/
+
+...
+
+chmod 755 vncboot
+
+update-rc.d lightdm remove
+
+update-rc.d vncboot defaults
+
+### AIRPRINT
+
+sudo apt-get install avahi-discover
+
+sudo apt-get install cups
+
+sudo usermod -a -G lpadmin pi
+
+----------------------------------------------------
+### Frontail
+
+https://github.com/mthenw/frontail
+
+npm i frontail -g
+
+sudo nano /lib/systemd/system/frontail.service 
+
+> 
+
+[Unit]
+
+Description=Frontail: use to have web access on openhab Log
+
+Wants=network-online.target
+
+After=network-online.target
+
+[Service]
+
+Type=simple
+
+User=pi
+
+Group=pi
+
+GuessMainPID=yes
+
+WorkingDirectory=/var/log/openhab2
+
+ExecStart=/usr/local/lib/node_modules/frontail/bin/frontail /var/log/openhab2/events.log /var/log/openha$
+
+ExecStop=/bin/kill -SIGINT $MAINPID
+
+Restart=on-failure
+
+[Install]
+
+WantedBy=multi-user.target
+
+
+sudo systemctl daemon-reload
+
+sudo systemctl enable frontail.service
+
+sudo systemctl start frontail.service
+
+sudo systemctl status frontail.service
+
+
+
+### OPENHAB2.0
+
+https://docs.openhab.org/installation/linux.html#package-repository-installation
+
+wget -qO - 'https://bintray.com/user/downloadSubjectPublicKey?username=openhab' | sudo apt-key add -
+
+echo "deb http://dl.bintray.com/openhab/apt-repo stable main" | sudo tee /etc/apt/sources.list.d/openhab.list
+
+vagy testing: echo 'deb https://dl.bintray.com/openhab/apt-repo2 stable main' | sudo tee /etc/apt/sources.list.d/openhab2.list
+
+vagy snapshot: echo 'deb https://dl.bintray.com/openhab/apt-repo2 testing main' | sudo tee /etc/apt/sources.list.d/openhab2.list 
+
+sudo apt-get install apt-transport-https
+
+sudo apt-get update
+
+sudo apt-get install openhab2
+
+***
+Allow startup:
+
+sudo systemctl start openhab2.service
+
+sudo systemctl status openhab2.service
+
+sudo systemctl daemon-reload
+
+sudo systemctl enable openhab2.service
+
+--first start may take up to 15 minutes!
+
+sudo usermod openhab -a -G dialout
+
+sudo nano /etc/default/openhab
+
+Allow serial access
+
+-Dgnu.io.rxtx.SerialPorts=/dev/ttyAMA0
+
+
+
+## 3. Code update and github
+## 4. Log-in, Logging
+
+ssh openhab@localhost -p 8101
+
+tail -f /var/log/openhab/openhab.log
+
+Raspberry Pi:
+
+ssh 192.168.100.107 -l pi
+
+check storage space:
+df -h
+du -sh /*
+
+## 5. Openhab server on AWS
+
+NPM install:
+
+	curl -sL https://deb.nodesource.com/setup_7.x | sudo -E bash -
+
+	sudo apt-get install -y nodejs
+
+	npm install --save bcrypt-nodejs && npm uninstall --save bcrypt
+
+sudo mkdir /etc/nginx/ssl/
+
+log in:
+ssh -l ubuntu -i ~/OpenHAB.pem xxx.xxx.xxx.xxx
