@@ -221,6 +221,18 @@ Allow serial access
 
 -Dgnu.io.rxtx.SerialPorts=/dev/ttyAMA0
 
+...----...
+Mysensors:
+
+4.) In the console enter feature:install openhab-transport-serial and feature:install esh-io-transport-mqtt
+
+5.) Download the MySensors binding from >> BINDING DOWNLOAD << http://www.oberfoell.com/openhab2/org.openhab.binding.mysensors-2.3.0-SNAPSHOT.jar
+
+6.) Place the binding in the addons directory. If you installed via apt it is: /usr/share/openhab2/addons/
+
+7.) Optional: Enter log:set DEBUG org.openhab.binding.mysensors and log:tail to receive debug messages
+
+8.) Enter bundle:list in the karaf console to see all installed bundles. You should find "MySensors Binding" and "nrjavaserial" Active.
 
 
 ## 3. Code update and github
