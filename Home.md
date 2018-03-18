@@ -21,6 +21,16 @@ sudo sysctl -p
 
 sudo systemctl disable serial-getty@ttyAMA0.service
 
+JAVA:
+
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 0x219BD9C9
+
+sudo echo 'deb http://repos.azulsystems.com/debian stable main' > /etc/apt/sources.list.d/zulu.list
+
+apt-get update -qq
+
+apt-get install zulu-embedded-8
+
 
 ### SAMBA: http://raspberrywebserver.com/serveradmin/share-your-raspberry-pis-files-and-folders-across-a-network.html
 
