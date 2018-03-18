@@ -1,8 +1,23 @@
-Home automation based on openhab server.
+Home automa"tion based on openhab server.
 
 ToC:
 ## 1. Purpose, HW
 ## 2. Setting up Raspberry Pi environment
+### set-up Raspbian
+
+download
+
+Win32DiskImager
+
+root -> "ssh" file
+
+SSH... @pi passw: raspberry
+
+sudo raspi-config
+password
+7->A1 expand filesystem
+
+
 
 ### SAMBA: http://raspberrywebserver.com/serveradmin/share-your-raspberry-pis-files-and-folders-across-a-network.html
 
