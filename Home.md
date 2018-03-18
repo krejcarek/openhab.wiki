@@ -215,9 +215,11 @@ sudo systemctl enable openhab2.service
 
 sudo usermod openhab -a -G dialout
 
+Allow serial access
+
 sudo nano /etc/default/openhab
 
-Allow serial access
+-> JAVA options
 
 -Dgnu.io.rxtx.SerialPorts=/dev/ttyAMA0
 
