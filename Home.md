@@ -17,6 +17,9 @@ sudo raspi-config
 password
 7->A1 expand filesystem
 
+sudo sysctl -p
+
+sudo systemctl disable serial-getty@ttyAMA0.service
 
 
 ### SAMBA: http://raspberrywebserver.com/serveradmin/share-your-raspberry-pis-files-and-folders-across-a-network.html
