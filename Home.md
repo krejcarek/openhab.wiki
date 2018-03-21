@@ -43,7 +43,7 @@ sudo mkdir /mnt/WDHD
 sudo vim /etc/fstab  
 	UUID=896d15c7-168a-39c7-a2c5-d0eea4696a8e /mnt/WDHD hfsplus auto,users,rw,uid=1000,gid=100,umask=0002 0 0  
 
-//http://tuxtrix.com/2014/03/accessing-hfs-partition-from-linux-in.html
+http://tuxtrix.blogspot.hu/2014/03/accessing-hfs-partition-from-linux-in.html
 
 sudo apt-get install hfsplus hfsutils hfsprogs
 
