@@ -245,8 +245,14 @@ Mysensors:
 //do changes
 
 git stage *
+
 git commit -m ""
+
 git push origin master
+
+//initial setup
+
+sudo git clone https://github.com/krejcarek/openhab openhab2
 
 ## 4. Log-in, Logging
 
