@@ -51,7 +51,7 @@ sudo fsck.hfsplus /dev/sda2
 
 sudo umount /mnt/WDHD
 
-sudo mount -o force,rw /dev/sda2 /mnt/WDHD/
+sudo mount -o force,rw /dev/sdb2 /mnt/WDHD/
 
 sudo chown -R pi:pi /mnt/WDHD
 
