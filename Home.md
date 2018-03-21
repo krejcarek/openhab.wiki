@@ -171,6 +171,7 @@ Restart=on-failure
 
 WantedBy=multi-user.target
 
+sudo ln -s /usr/bin/nodejs /usr/bin/node
 
 sudo systemctl daemon-reload
 
