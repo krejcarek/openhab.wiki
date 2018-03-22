@@ -1,4 +1,4 @@
-Home automa"tion based on openhab server.
+Home automation based on openhab server.
 
 ToC:
 ## 1. Purpose, HW
@@ -51,7 +51,24 @@ UUID=896d15c7-168a-39c7-a2c5-d0eea4696a8e /mnt/WDHD hfsplus auto,users,rw,uid=10
 
 UUID=428edb6f-dd37-4f9a-b2de-698ab5e3e16c /mnt/USB auto nosuid,nodev,nofail 0 0
 
+---------------
+reduce card write:
 
+sudo mkdir /mnt/USB/var/log
+
+sudo mv /var/log/ /mnt/USB/var/
+
+sudo ln -s /mnt/USB/var/log /var/log
+
+sudo mkdir /mnt/USB/var/lib
+
+sudo mkdir /mnt/USB/var/lib/openhab2
+
+sudo systemctl stop openhab2.service
+
+sudo mv persistence/ /mnt/USB/var/lib/openhab2/
+
+sudo ln -s /mnt/USB/var/lib/openhab2/persistence/ persistence
 
 
 http://tuxtrix.blogspot.hu/2014/03/accessing-hfs-partition-from-linux-in.html
