@@ -158,7 +158,7 @@ GuessMainPID=yes
 
 WorkingDirectory=/var/log/openhab2
 
-ExecStart=/usr/local/lib/node_modules/frontail/bin/frontail /var/log/openhab2/events.log /var/log/openha$
+ExecStart=/usr/local/lib/node_modules/frontail/bin/frontail /var/log/openhab2/events.log /var/log/openhab2/openhab.log
 
 ExecStop=/bin/kill -SIGINT $MAINPID
 
