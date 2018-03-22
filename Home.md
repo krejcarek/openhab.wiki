@@ -37,11 +37,13 @@ sudo nano /etc/samba/smb.conf
 
 sudo mkdir /mnt/WDHD
 
+lsblk
+
 blkid /dev/sdb2 | awk -F'"' '{print $2}'
 
 -> UUID
 
-sudo vim /etc/fstab  
+sudo nano /etc/fstab  
 
 	UUID=896d15c7-168a-39c7-a2c5-d0eea4696a8e /mnt/WDHD hfsplus auto,users,rw,uid=1000,gid=100,umask=0002 0 0  
 
