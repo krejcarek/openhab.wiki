@@ -52,7 +52,8 @@ UUID=896d15c7-168a-39c7-a2c5-d0eea4696a8e /mnt/WDHD hfsplus auto,users,rw,uid=10
 UUID=428edb6f-dd37-4f9a-b2de-698ab5e3e16c /mnt/USB auto nosuid,nodev,nofail 0 0
 
 ---------------
-reduce card write:
+reduce card write: (check: inotifywait -mr --exclude 0 -e modify,attrib,close_write,move,create,delete /
+)
 
 sudo mkdir /mnt/USB/var/log
 
