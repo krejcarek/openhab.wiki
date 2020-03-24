@@ -49,10 +49,17 @@ PARTUUID=fd78a0e1-02  /               ext4    defaults,noatime,commit=300   0   
 	
 UUID=896d15c7-168a-39c7-a2c5-d0eea4696a8e /mnt/WDHD hfsplus auto,users,rw,uid=1000,gid=100,umask=0002 0 0  
 
+//192.168.1.1/WD\040MyBook /mnt/WDHD cifs rw,nounix,guest,uid=1000,gid=1000,file_mode=0777,dir_mode=0777 0 0
+
 LABEL=USB /mnt/USB btrfs rw,nosuid,nodev,noexec,noatime,lazytime 0 0
 
 sudo mkfs.btrfs -L USB -f -d single /dev/sdb1
 
+sudo crontab -e # to edit the root crontab
+
+Add a @reboot entry to the crontab. You need a line such as
+
+@reboot (sleep 30; /bin/mount /media/disk1)&
 
 ---------------
 reduce card write: (check: inotifywait -mr --exclude 0 -e modify,attrib,close_write,move,create,delete /
