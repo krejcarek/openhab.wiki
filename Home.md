@@ -93,6 +93,14 @@ sudo umount /mnt/WDHD
 sudo mount -o force,rw /dev/sdb2 /mnt/WDHD/
 
 sudo chown -R pi:pi /mnt/WDHD
+---------------------------------------------------
+
+Make openhab able to execute commands
+https://community.openhab.org/t/beginners-guide-to-an-openhabian-reboot-shutdown-switch/71903
+sudo adduser openhab sudo
+sudo visudo -f  /etc/sudoers.d/yourfilenamehere
+# Allow openhab user to execute shutdown, poweroff, and systemctl commands
+openhab   ALL=(ALL) NOPASSWD: /sbin/shutdown, /sbin/poweroff, /sbin/systemctl
 
 ---------------------------------------------------
 
